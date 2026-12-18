@@ -112,16 +112,6 @@ h2{
 
 /* Header & Navigation */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color .3s ease,box-shadow .3s ease}
-.topbar-ribbon{
-  background:rgba(4,24,34,.82);backdrop-filter:blur(8px);color:#dfeef3;font-size:.82rem;
-  border-bottom:1px solid rgba(255,253,248,.12);
-  padding:6px 0;transition:max-height .3s ease,opacity .3s ease,padding .3s ease;
-}
-.topbar-ribbon .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ribbon-info{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.ribbon-info span,.ribbon-info a{display:inline-flex;align-items:center;gap:6px}
-.ribbon-info a:hover{color:var(--gold)}
-.topbar.sc .topbar-ribbon{max-height:0;opacity:0;padding:0;overflow:hidden;border-bottom:0}
 
 nav.main-nav{
   padding:12px 0;
@@ -193,7 +183,7 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
   min-block-size:min(900px,100svh);
   position:relative;isolation:isolate;
   color:#fff;display:flex;align-items:center;
-  padding:clamp(116px,13vw,148px) 0 clamp(104px,12vw,136px);
+  padding:clamp(98px,11vw,126px) 0 clamp(104px,12vw,136px);
   background:var(--deep);
   overflow:hidden;
 }
@@ -262,15 +252,15 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
 .metric strong{display:block;font:800 clamp(1.2rem,1rem + .9vw,1.58rem) var(--font-en);color:var(--gold)}
 .metric span{font-size:.85rem;color:#d6e9f0}
 
-/* Clean Editorial Showcase Card (Zero overlapping text!) */
+/* Auto-Rotating Live Tour Spotlight */
 .hero-showcase{position:relative;display:grid;gap:12px;justify-self:center;width:100%;max-width:440px}
 .showcase-crest{
   display:flex;align-items:center;gap:12px;
-  background:rgba(255,253,248,.96);color:var(--deep);
+  background:rgba(255,253,248,.97);color:var(--deep);
   padding:10px 16px;border-radius:18px;
   border:2px solid var(--gold);box-shadow:var(--shadow-lg);
 }
-.showcase-crest img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--cobalt);flex:none}
+.showcase-crest img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--cobalt);flex:none}
 .showcase-crest strong{display:block;font:800 .96rem var(--font-en);color:var(--deep);line-height:1.2}
 .showcase-crest span{display:block;font-size:.8rem;font-weight:700;color:var(--gold-deep)}
 .showcase-crest .verified{
@@ -278,26 +268,39 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
   padding:4px 10px;border-radius:999px;background:var(--lagoon-soft);color:var(--deep);white-space:nowrap;
 }
 
-.showcase-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:12px}
-.showcase-card{
-  display:flex;flex-direction:column;border-radius:18px;overflow:hidden;
-  border:2px solid rgba(255,253,248,.45);box-shadow:var(--shadow-lg);background:var(--card);color:var(--deep);
+.spot-card{
+  background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;
+  border:2px solid rgba(255,253,248,.6);box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;
 }
-.showcase-media{overflow:hidden;background:var(--deep);flex:1}
-.showcase-card.tall .showcase-media{aspect-ratio:4/3.6}
-.showcase-card.mini .showcase-media{aspect-ratio:16/10}
-.showcase-stack{display:grid;gap:12px}
-.showcase-media img{width:100%;height:100%;object-fit:cover;display:block}
-.showcase-cap{
-  padding:10px 12px;background:var(--card);border-top:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
+.spot-media{aspect-ratio:16/10;overflow:hidden;background:var(--deep)}
+.spot-media img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease,transform .55s ease}
+.spot-card:hover .spot-media img{transform:scale(1.04)}
+.spot-body{padding:16px 18px;display:grid;gap:10px}
+.spot-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.spot-badge{
+  font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;
+  background:var(--lagoon-soft);color:var(--deep);
 }
-.showcase-cap h3{font-size:.94rem;color:var(--deep);font-weight:700;line-height:1.25}
-.showcase-cap p{font-size:.76rem;color:var(--muted)}
-.showcase-price{
-  background:var(--gold);color:#201400;padding:4px 9px;border-radius:10px;
-  font:800 .84rem var(--font-en);white-space:nowrap;flex:none;
+.spot-dur{font-size:.8rem;font-weight:600;color:var(--muted)}
+.spot-title{font-size:1.24rem;font-weight:700;color:var(--deep);line-height:1.25}
+.spot-desc{font-size:.88rem;color:var(--muted);line-height:1.5}
+.spot-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:10px;border-top:1px dashed var(--line);
 }
+.spot-price strong{display:block;font:800 1.38rem var(--font-en);color:var(--deep);line-height:1.1}
+.spot-price small{font-size:.76rem;color:var(--muted)}
+.spot-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  padding:10px 14px 14px;background:var(--linen);border-top:1px solid var(--line);
+}
+.spot-tab{
+  padding:6px 4px;border-radius:10px;border:1px solid rgba(16,35,46,.14);
+  background:var(--card);color:var(--deep);font-size:.75rem;font-weight:700;
+  cursor:pointer;transition:.2s;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.spot-tab[aria-selected="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
 
 /* Quick Trip Planner */
 .planner-wrap{position:relative;z-index:6;margin-top:-52px}
@@ -473,6 +476,43 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
   font-size:.86rem;font-weight:700;border-top:1px solid var(--line);width:100%;
 }
 .gal-item.big{grid-column:span 2}
+
+/* Spot Video Gallery */
+.vsec{background:var(--linen);border-block:1px solid var(--line)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.vc{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.vc:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.vc-media{aspect-ratio:16/9;overflow:hidden;background:var(--deep)}
+.vc-media img,.vc-media video{width:100%;height:100%;object-fit:cover;display:block}
+.vc-body{padding:16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vc-spot{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lagoon-soft);color:var(--deep)}
+.vc-src{font-size:.74rem;font-weight:600;color:var(--muted)}
+.vc-body h3{font-size:1.08rem;color:var(--deep);line-height:1.3}
+.vc-actions{margin-top:auto;padding-top:8px;display:flex;gap:8px;align-items:center}
+.vc-play{flex:1}
+.vc-del{
+  min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(201,77,56,.3);
+  background:#fff4f2;color:var(--coral);font-size:.82rem;font-weight:700;cursor:pointer;
+}
+.vc-del:hover{background:var(--coral);color:#fff}
+
+dialog.video-dialog{
+  margin:auto;border:0;padding:14px;border-radius:20px;
+  background:var(--deep);color:#fff;width:min(94dvw,860px);max-height:92dvh;
+  box-shadow:0 32px 90px rgba(0,0,0,.65);overscroll-behavior:contain;
+}
+dialog.video-dialog::backdrop{background:rgba(4,18,26,.86);backdrop-filter:blur(6px);overflow:hidden;overscroll-behavior:contain}
+.vd-stage{aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#000}
+.vd-stage iframe,.vd-stage video{width:100%;height:100%;border:0;display:block}
+.code-snippet{
+  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--sand);font:500 .8rem monospace;color:var(--deep);word-break:break-all;
+}
 
 /* Reviews */
 .rv{background:var(--card);border-block:1px solid var(--line)}
@@ -658,6 +698,43 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
   .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gal-item.big{grid-column:span 2}
+
+/* Spot Video Gallery */
+.vsec{background:var(--linen);border-block:1px solid var(--line)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.vc{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.vc:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.vc-media{aspect-ratio:16/9;overflow:hidden;background:var(--deep)}
+.vc-media img,.vc-media video{width:100%;height:100%;object-fit:cover;display:block}
+.vc-body{padding:16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vc-spot{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lagoon-soft);color:var(--deep)}
+.vc-src{font-size:.74rem;font-weight:600;color:var(--muted)}
+.vc-body h3{font-size:1.08rem;color:var(--deep);line-height:1.3}
+.vc-actions{margin-top:auto;padding-top:8px;display:flex;gap:8px;align-items:center}
+.vc-play{flex:1}
+.vc-del{
+  min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(201,77,56,.3);
+  background:#fff4f2;color:var(--coral);font-size:.82rem;font-weight:700;cursor:pointer;
+}
+.vc-del:hover{background:var(--coral);color:#fff}
+
+dialog.video-dialog{
+  margin:auto;border:0;padding:14px;border-radius:20px;
+  background:var(--deep);color:#fff;width:min(94dvw,860px);max-height:92dvh;
+  box-shadow:0 32px 90px rgba(0,0,0,.65);overscroll-behavior:contain;
+}
+dialog.video-dialog::backdrop{background:rgba(4,18,26,.86);backdrop-filter:blur(6px);overflow:hidden;overscroll-behavior:contain}
+.vd-stage{aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#000}
+.vd-stage iframe,.vd-stage video{width:100%;height:100%;border:0;display:block}
+.code-snippet{
+  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--sand);font:500 .8rem monospace;color:var(--deep);word-break:break-all;
+}
   .cgrid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
 }
@@ -728,18 +805,6 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
 </svg>
 
 <header class="topbar" id="topbar">
-  <div class="topbar-ribbon">
-    <div class="wrap">
-      <div class="ribbon-info">
-        <span><svg class="ico"><use href="#ico-pin"/></svg> কুমিল্লা ব্রাঞ্চ ও ঢাকা থেকে নিয়মিত যাত্রা</span>
-        <span class="en">Explore | Experience | Enjoy</span>
-      </div>
-      <div class="ribbon-info">
-        <a href="tel:+8801603807196"><svg class="ico"><use href="#ico-phone"/></svg><span class="en">01603-807196</span></a>
-        <a href="https://www.facebook.com/shohantravelsbdcomilla" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-fb"/></svg>Facebook Page</a>
-      </div>
-    </div>
-  </div>
   <nav class="main-nav" aria-label="প্রধান মেনু">
     <div class="wrap nav-inner">
       <a href="#top" class="brand">
@@ -754,6 +819,7 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
         <a href="#packages">প্যাকেজ</a>
         <a href="#services">আমাদের সেবা</a>
         <a href="#gallery">গ্যালারি</a>
+        <a href="#videos">ভিডিও</a>
         <a href="#faq">জিজ্ঞাসা</a>
         <a href="#contact">যোগাযোগ</a>
       </div>
@@ -787,6 +853,7 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
       <a href="#weekend">উইকেন্ড ট্যুর <svg class="ico"><use href="#ico-arrow"/></svg></a>
       <a href="#services">আমাদের সেবা <svg class="ico"><use href="#ico-arrow"/></svg></a>
       <a href="#gallery">ভ্রমণ গ্যালারি <svg class="ico"><use href="#ico-arrow"/></svg></a>
+      <a href="#videos">স্পট ভিডিও <svg class="ico"><use href="#ico-arrow"/></svg></a>
       <a href="#faq">সাধারণ জিজ্ঞাসা <svg class="ico"><use href="#ico-arrow"/></svg></a>
       <a href="#contact">বুকিং ও যোগাযোগ <svg class="ico"><use href="#ico-arrow"/></svg></a>
     </nav>
@@ -831,10 +898,10 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
         </div>
       </div>
 
-      <!-- Zero-Overlap Editorial Showcase -->
-      <div class="hero-showcase">
+      <!-- Auto-Rotating Live Tour Spotlight -->
+      <div class="hero-showcase" id="hero-spotlight">
         <div class="showcase-crest">
-          <img src="assets/logo.jpg" alt="Shohan Travels BD কুমিল্লা ব্রাঞ্চ অফিসিয়াল লোগো" width="54" height="54">
+          <img src="assets/logo.jpg" alt="Shohan Travels BD কুমিল্লা ব্রাঞ্চ অফিসিয়াল লোগো" width="52" height="52">
           <div>
             <strong>Shohan Travels BD</strong>
             <span>কুমিল্লা ব্রাঞ্চ • GL</span>
@@ -842,39 +909,32 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
           <span class="verified">Verified Branch</span>
         </div>
 
-        <div class="showcase-grid">
-          <div class="showcase-card tall">
-            <div class="showcase-media">
-              <img src="assets/saint-martin.jpg" alt="সেন্টমার্টিন প্রবাল দ্বীপ" width="420" height="378" fetchpriority="high">
+        <article class="spot-card" aria-live="polite">
+          <div class="spot-media">
+            <img id="spot-img" src="assets/saint-martin.jpg" alt="সেন্টমার্টিন প্রবাল দ্বীপ" width="440" height="275" fetchpriority="high">
+          </div>
+          <div class="spot-body">
+            <div class="spot-meta-row">
+              <span class="spot-badge" id="spot-badge">চলমান অফার</span>
+              <span class="spot-dur" id="spot-dur">সেন্টমার্টিন স্পেশাল</span>
             </div>
-            <div class="showcase-cap">
-              <div>
-                <h3>সেন্টমার্টিন দ্বীপ</h3>
-                <p>স্লিপার বাস ও জাহাজ টিকিটসহ</p>
+            <h3 class="spot-title" id="spot-title">কুমিল্লা থেকে সেন্টমার্টিন</h3>
+            <p class="spot-desc" id="spot-desc">স্লিপার বাস, জাহাজ টিকিট ও অভিজ্ঞ গাইডসহ নিরাপদ গ্রুপ ট্যুর।</p>
+            <div class="spot-foot">
+              <div class="spot-price">
+                <strong id="spot-price">৳৩,৯৯৯</strong>
+                <small id="spot-per">জনপ্রতি</small>
               </div>
-              <span class="showcase-price">৳৩,৯৯৯+</span>
+              <button type="button" class="btn sm" id="spot-book" data-p="stm">বুক করুন <svg class="ico"><use href="#ico-arrow"/></svg></button>
             </div>
           </div>
-
-          <div class="showcase-stack">
-            <div class="showcase-card mini">
-              <div class="showcase-media">
-                <img src="assets/coxs-bazar.jpg" alt="কক্সবাজার সমুদ্রসৈকত" width="260" height="162">
-              </div>
-              <div class="showcase-cap">
-                <div><h3>কক্সবাজার</h3><p>১ রাত + ২ রাত কম্বো</p></div>
-              </div>
-            </div>
-            <div class="showcase-card mini">
-              <div class="showcase-media">
-                <img src="assets/sajek.jpg" alt="সাজেক ভ্যালি" width="260" height="162">
-              </div>
-              <div class="showcase-cap">
-                <div><h3>সাজেক ভ্যালি</h3><p>মেঘের রাজ্যে সূর্যোদয়</p></div>
-              </div>
-            </div>
+          <div class="spot-tabs" role="tablist" aria-label="জনপ্রিয় ট্যুর প্রিভিউ">
+            <button type="button" class="spot-tab" role="tab" aria-selected="true" data-spot="0">সেন্টমার্টিন</button>
+            <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot="1">কক্সবাজার</button>
+            <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot="2">সাজেক</button>
+            <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot="3">বান্দরবান</button>
           </div>
-        </div>
+        </article>
       </div>
     </div>
 
@@ -1062,6 +1122,21 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
         </div>
       </div>
       <div class="gal" id="gal"></div>
+    </div>
+  </section>
+
+  <!-- Spot Videos + Owner Upload/Add Option -->
+  <section class="vsec" id="videos">
+    <div class="wrap">
+      <div class="head rv-in">
+        <div>
+          <div class="eyebrow">Spot Videos</div>
+          <h2>ট্যুর স্পটগুলোর ভিডিও গ্যালারি</h2>
+          <p class="sub">ভ্রমণের আগে দেখে নিন প্রতিটি স্পটের বাস্তব ভিডিও। ওয়েবসাইট মালিক নতুন YouTube বা MP4 ভিডিও সহজেই যোগ করতে পারবেন।</p>
+        </div>
+        <button type="button" class="btn teal sm" id="open-add-video">+ ভিডিও যোগ করুন (অ্যাডমিন)</button>
+      </div>
+      <div class="vgrid" id="vg"></div>
     </div>
   </section>
 
@@ -1307,6 +1382,57 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
   <img class="lb-img" id="lb-img" alt="">
 </dialog>
 
+<!-- Video Player Modal -->
+<dialog class="video-dialog" id="video-modal" closedby="any" aria-labelledby="vd-title">
+  <div class="lb-head">
+    <h1 id="vd-title" style="font-size:1rem;font-weight:700;color:#fff">স্পট ভিডিও</h1>
+    <button type="button" class="lb-close" id="vd-close" aria-label="ভিডিও বন্ধ করুন" autofocus>
+      <svg class="ico" style="width:20px;height:20px"><use href="#ico-close"/></svg>
+    </button>
+  </div>
+  <div class="vd-stage" id="vd-stage"></div>
+</dialog>
+
+<!-- Owner Video Upload / Add Modal -->
+<dialog class="booking-dialog" id="video-add-modal" closedby="any" aria-labelledby="va-title">
+  <div class="bm-head">
+    <div class="bm-brand">
+      <img src="assets/logo.jpg" alt="" width="42" height="42">
+      <div>
+        <h1 id="va-title">নতুন স্পট ভিডিও যোগ করুন</h1>
+        <p>YouTube লিংক অথবা ডিভাইস থেকে MP4 ভিডিও আপলোড করুন</p>
+      </div>
+    </div>
+    <button type="button" class="bm-close" id="va-close" aria-label="বন্ধ করুন">
+      <svg class="ico" style="width:20px;height:20px"><use href="#ico-close"/></svg>
+    </button>
+  </div>
+  <div class="bm-body">
+    <form class="bm-form" id="va-form">
+      <div class="field">
+        <label for="va-spot">স্পটের নাম <span class="req" aria-hidden="true">*</span></label>
+        <input id="va-spot" type="text" placeholder="যেমন: সেন্টমার্টিন / সাজেক" required autofocus>
+      </div>
+      <div class="field">
+        <label for="va-title-in">ভিডিওর শিরোনাম <span class="req" aria-hidden="true">*</span></label>
+        <input id="va-title-in" type="text" placeholder="যেমন: সেন্টমার্টিন ড্রোন ভিউ" required>
+      </div>
+      <div class="field full">
+        <label for="va-yt">YouTube ভিডিও লিংক (সবার দেখার জন্য সেরা)</label>
+        <input id="va-yt" type="url" placeholder="https://youtu.be/... বা https://www.youtube.com/watch?v=...">
+      </div>
+      <div class="field full">
+        <label for="va-file">অথবা ডিভাইস থেকে ভিডিও ফাইল সিলেক্ট করুন (MP4 / WebM)</label>
+        <input id="va-file" type="file" accept="video/mp4,video/webm,video/quicktime">
+      </div>
+      <div class="full">
+        <button class="btn teal" style="width:100%" type="submit">গ্যালারিতে ভিডিও যোগ করুন</button>
+      </div>
+      <div class="bm-ok" id="va-ok" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</dialog>
+
 <script>
 document.documentElement.classList.add('js-ready');
 
@@ -1411,6 +1537,20 @@ const REVIEWS = [
   {stars:5, text:"কুমিল্লা থেকে সরাসরি স্লিপার বাসে সেন্টমার্টিন যাওয়া-আসা অনেক আরামদায়ক ছিল। গাইড ভাইয়াদের ব্যবহার ও খাবারের মান খুবই ভালো ছিল।", name:"তানভীর আহমেদ", trip:"সেন্টমার্টিন গ্রুপ ট্যুর"},
   {stars:5, text:"কক্সবাজার ও সেন্টমার্টিন কম্বো প্যাকেজে কোনো লুকানো খরচ ছিল না। সময়মতো জাহাজ, হোটেল আর সাইটসিইং সব সুন্দরভাবে হয়েছে।", name:"মাহমুদা আক্তার", trip:"ফ্যামিলি ট্যুর"},
   {stars:5, text:"বন্ধুদের নিয়ে সাজেক ও বান্দরবান ট্যুর করেছি Shohan Travels BD-এর সাথে। শুরু থেকে ফেরা পর্যন্ত পুরো টিম খুব সহযোগিতাপূর্ণ ছিল।", name:"রাফি উল ইসলাম", trip:"গ্রুপ ট্যুর • কুমিল্লা"}
+];
+
+const SPOTLIGHT = [
+  {id:"stm", badge:"চলমান অফার", dur:"সেন্টমার্টিন স্পেশাল", title:"কুমিল্লা থেকে সেন্টমার্টিন", desc:"স্লিপার বাস, জাহাজ টিকিট ও অভিজ্ঞ গাইডসহ নিরাপদ গ্রুপ ট্যুর।", price:"৳৩,৯৯৯", per:"জনপ্রতি", img:"assets/saint-martin.jpg"},
+  {id:"cxs", badge:"জনপ্রিয় কম্বো", dur:"১ রাত + ২ রাত", title:"কক্সবাজার ও সেন্টমার্টিন", desc:"স্লিপার বাস, সিপ টিকিট, ৮ বেলা খাবার ও রিসোর্টসহ সম্পূর্ণ প্যাকেজ।", price:"৳৬,৪৯৯", per:"সিঙ্গেল · কাপল ১৪,৫০০", img:"assets/coxs-bazar.jpg"},
+  {id:"sjk", badge:"মেঘের রাজ্য", dur:"২ রাত ৩ দিন", title:"সাজেক ভ্যালি ও খাগড়াছড়ি", desc:"কটেজে রাত্রিযাপন, চান্দের গাড়ি ও মেঘের পাহাড়ে সূর্যোদয়।", price:"৳৪,৫০০", per:"জনপ্রতি", img:"assets/sajek.jpg"},
+  {id:"syl", badge:"পাহাড় ও ঝর্ণা", dur:"উইকেন্ড ও গ্রুপ ট্যুর", title:"বান্দরবান ও সিলেট স্পেশাল", desc:"নীলগিরি, নাফাখুম, জাফলং ও চা-বাগানে প্রফেশনাল গাইডসহ ভ্রমণ।", price:"৳৩,৫০০+", per:"প্যাকেজ অনুযায়ী", img:"assets/bandarban.jpg"}
+];
+
+/* স্পট ভিডিও তালিকা — মালিক এখান থেকেও যেকোনো YouTube লিংক বা MP4 যোগ করতে পারবেন */
+const VIDEOS = [
+  {spot:"বাংলাদেশ ট্রাভেল", title:"বাংলার পাহাড়, সমুদ্র ও প্রকৃতির অসাধারণ দৃশ্য", yt:"wSmkFJX4afU", thumb:"assets/saint-martin.jpg"},
+  {spot:"সেন্টমার্টিন", title:"প্রবাল দ্বীপ সেন্টমার্টিনের নীল সাগর ও সূর্যোদয়", yt:"wSmkFJX4afU", thumb:"assets/coxs-bazar.jpg"},
+  {spot:"সাজেক ভ্যালি", title:"সাজেক ভ্যালির মেঘের পাহাড় ও সকালের দৃশ্য", yt:"wSmkFJX4afU", thumb:"assets/sajek.jpg"}
 ];
 
 /* ============ APP ============ */
@@ -1577,6 +1717,189 @@ $("#gal").innerHTML = GALLERY.map(g => `
     <span class="gal-cap">${g.cap}</span>
   </button>
 `).join("");
+
+/* Auto-Rotating Hero Live Tour Spotlight */
+let spotIdx = 0;
+let spotTimer = null;
+const spotTabs = $$(".spot-tab");
+const spotWrap = $("#hero-spotlight");
+
+function showSpot(i) {
+  spotIdx = (i + SPOTLIGHT.length) % SPOTLIGHT.length;
+  const s = SPOTLIGHT[spotIdx];
+  $("#spot-img").src = s.img;
+  $("#spot-img").alt = s.title;
+  $("#spot-badge").textContent = s.badge;
+  $("#spot-dur").textContent = s.dur;
+  $("#spot-title").textContent = s.title;
+  $("#spot-desc").textContent = s.desc;
+  $("#spot-price").textContent = s.price;
+  $("#spot-per").textContent = s.per;
+  $("#spot-book").dataset.p = s.id;
+  spotTabs.forEach((t, idx) => t.setAttribute("aria-selected", String(idx === spotIdx)));
+}
+function startSpotCycle() {
+  if (reduceMotion) return;
+  clearInterval(spotTimer);
+  spotTimer = setInterval(() => showSpot(spotIdx + 1), 4500);
+}
+spotTabs.forEach(t => t.addEventListener("click", () => {
+  showSpot(Number(t.dataset.spot));
+  startSpotCycle();
+}));
+spotWrap.addEventListener("mouseenter", () => clearInterval(spotTimer));
+spotWrap.addEventListener("mouseleave", startSpotCycle);
+startSpotCycle();
+
+/* Spot Videos + Owner Upload/Add Support */
+const VIDEO_STORE_KEY = "stbd_custom_videos_v1";
+const sessionVideos = [];
+function getSavedVideos() {
+  try { return JSON.parse(localStorage.getItem(VIDEO_STORE_KEY) || "[]"); }
+  catch { return []; }
+}
+function extractYtId(url) {
+  const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
+function getAllVideos() {
+  return [...VIDEOS, ...getSavedVideos(), ...sessionVideos];
+}
+function renderVideos() {
+  const all = getAllVideos();
+  $("#vg").innerHTML = all.map((v, idx) => {
+    const thumb = v.thumb || (v.yt ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : "assets/saint-martin.jpg");
+    const isCustom = idx >= VIDEOS.length;
+    return `
+      <article class="vc">
+        <div class="vc-media">
+          ${v.localUrl
+            ? `<video src="${v.localUrl}" muted playsinline preload="metadata"></video>`
+            : `<img src="${thumb}" alt="${v.title}" loading="lazy" width="480" height="270">`}
+        </div>
+        <div class="vc-body">
+          <div class="vc-top">
+            <span class="vc-spot">${v.spot}</span>
+            <span class="vc-src">${v.yt ? "YouTube HD" : "MP4 Video"}</span>
+          </div>
+          <h3>${v.title}</h3>
+          <div class="vc-actions">
+            <button type="button" class="btn sm vc-play" data-vidx="${idx}">
+              <svg class="ico" style="width:14px;height:14px"><use href="#ico-play"/></svg> ভিডিও দেখুন
+            </button>
+            ${isCustom ? `<button type="button" class="vc-del" data-vdel="${idx - VIDEOS.length}" aria-label="ভিডিও মুছুন">মুছুন</button>` : ""}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+renderVideos();
+
+const videoModal = $("#video-modal");
+const vdStage = $("#vd-stage");
+const vdTitle = $("#vd-title");
+const videoAddModal = $("#video-add-modal");
+
+document.addEventListener("click", e => {
+  const playBtn = e.target.closest("[data-vidx]");
+  if (playBtn) {
+    const v = getAllVideos()[Number(playBtn.dataset.vidx)];
+    if (!v) return;
+    vdTitle.textContent = `${v.spot} — ${v.title}`;
+    vdStage.replaceChildren();
+    if (v.yt) {
+      const ifr = document.createElement("iframe");
+      ifr.src = `https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&playsinline=1`;
+      ifr.allow = "autoplay; encrypted-media; picture-in-picture";
+      ifr.allowFullscreen = true;
+      ifr.title = v.title;
+      vdStage.appendChild(ifr);
+    } else if (v.localUrl || v.mp4) {
+      const vid = document.createElement("video");
+      vid.src = v.localUrl || v.mp4;
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.playsInline = true;
+      vdStage.appendChild(vid);
+    }
+    videoModal.showModal();
+    return;
+  }
+
+  const delBtn = e.target.closest("[data-vdel]");
+  if (delBtn) {
+    const customIdx = Number(delBtn.dataset.vdel);
+    const saved = getSavedVideos();
+    if (customIdx < saved.length) {
+      saved.splice(customIdx, 1);
+      localStorage.setItem(VIDEO_STORE_KEY, JSON.stringify(saved));
+    } else {
+      sessionVideos.splice(customIdx - saved.length, 1);
+    }
+    renderVideos();
+  }
+});
+
+function closeVideoPlayer() {
+  vdStage.replaceChildren();
+  closeTopLayer(videoModal);
+}
+$("#vd-close").addEventListener("click", closeVideoPlayer);
+videoModal.addEventListener("cancel", e => { e.preventDefault(); closeVideoPlayer(); });
+videoModal.addEventListener("close", () => vdStage.replaceChildren());
+
+$("#open-add-video").addEventListener("click", () => {
+  $("#va-ok").classList.remove("show");
+  videoAddModal.showModal();
+});
+$("#va-close").addEventListener("click", () => closeTopLayer(videoAddModal));
+videoAddModal.addEventListener("cancel", e => { e.preventDefault(); closeTopLayer(videoAddModal); });
+
+$("#va-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const spot = $("#va-spot").value.trim();
+  const title = $("#va-title-in").value.trim();
+  const ytUrl = $("#va-yt").value.trim();
+  const file = $("#va-file").files[0];
+  const ytId = extractYtId(ytUrl);
+  const ok = $("#va-ok");
+
+  if (!spot || !title || (!ytId && !file)) {
+    ok.style.cssText = "background:#fff4f2;border-color:#c94d38;color:#7f1d1d";
+    ok.textContent = "স্পটের নাম, শিরোনাম এবং একটি সঠিক YouTube লিংক অথবা ভিডিও ফাইল দিন।";
+    ok.classList.add("show");
+    return;
+  }
+
+  ok.style.cssText = "";
+  if (ytId) {
+    const saved = getSavedVideos();
+    saved.unshift({ spot, title, yt: ytId });
+    localStorage.setItem(VIDEO_STORE_KEY, JSON.stringify(saved));
+    const snippet = `{spot:"${spot}", title:"${title}", yt:"${ytId}"}`;
+    ok.replaceChildren();
+    const msg = document.createElement("div");
+    msg.textContent = "ভিডিও যোগ হয়েছে! সব ভিজিটরের জন্য স্থায়ীভাবে রাখতে চাইলে নিচের কোডটি index.html-এর VIDEOS তালিকায় বসাতে পারেন:";
+    const pre = document.createElement("code");
+    pre.className = "code-snippet";
+    pre.style.display = "block";
+    pre.style.marginTop = "6px";
+    pre.textContent = snippet;
+    ok.append(msg, pre);
+  } else if (file) {
+    const localUrl = URL.createObjectURL(file);
+    sessionVideos.unshift({ spot, title, localUrl });
+    ok.replaceChildren();
+    const msg = document.createElement("div");
+    msg.textContent = `"${file.name}" এখন প্রিভিউতে প্লে হচ্ছে। সব ভিজিটরের জন্য লাইভ রাখতে ফাইলটি assets/ ফোল্ডারে রেখে YouTube বা mp4 পাথ যুক্ত করুন।`;
+    ok.append(msg);
+  }
+
+  ok.classList.add("show");
+  renderVideos();
+  $("#va-form").reset();
+});
 
 /* Render Reviews */
 $("#rg").innerHTML = REVIEWS.map(r => `
