@@ -278,28 +278,25 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
   padding:4px 10px;border-radius:999px;background:var(--lagoon-soft);color:var(--deep);white-space:nowrap;
 }
 
-.showcase-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:12px}
+.showcase-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:12px}
 .showcase-card{
-  position:relative;border-radius:20px;overflow:hidden;
-  border:2px solid rgba(255,253,248,.45);box-shadow:var(--shadow-lg);background:var(--deep);
+  display:flex;flex-direction:column;border-radius:18px;overflow:hidden;
+  border:2px solid rgba(255,253,248,.45);box-shadow:var(--shadow-lg);background:var(--card);color:var(--deep);
 }
-.showcase-card.tall{aspect-ratio:3/3.6}
-.showcase-card.mini{aspect-ratio:1/1.05}
+.showcase-media{overflow:hidden;background:var(--deep);flex:1}
+.showcase-card.tall .showcase-media{aspect-ratio:4/3.6}
+.showcase-card.mini .showcase-media{aspect-ratio:16/10}
 .showcase-stack{display:grid;gap:12px}
-.showcase-card img{width:100%;height:100%;object-fit:cover}
-.showcase-card::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(to top, rgba(4,24,34,.9) 4%, transparent 58%);
-}
+.showcase-media img{width:100%;height:100%;object-fit:cover;display:block}
 .showcase-cap{
-  position:absolute;left:12px;right:12px;bottom:10px;z-index:2;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:8px;
+  padding:10px 12px;background:var(--card);border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.showcase-cap h3{font-size:.98rem;color:#fff;font-weight:700;line-height:1.25}
-.showcase-cap p{font-size:.76rem;color:#d6e8ef}
+.showcase-cap h3{font-size:.94rem;color:var(--deep);font-weight:700;line-height:1.25}
+.showcase-cap p{font-size:.76rem;color:var(--muted)}
 .showcase-price{
-  background:var(--gold);color:#201400;padding:4px 10px;border-radius:10px;
-  font:800 .88rem var(--font-en);white-space:nowrap;
+  background:var(--gold);color:#201400;padding:4px 9px;border-radius:10px;
+  font:800 .84rem var(--font-en);white-space:nowrap;flex:none;
 }
 
 /* Quick Trip Planner */
@@ -328,32 +325,30 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
 
 .dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .dc{
-  position:relative;border-radius:var(--r-md);overflow:hidden;
-  aspect-ratio:3/3.75;color:#fff;display:flex;align-items:flex-end;
-  isolation:isolate;background:var(--deep);
-  box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.15);
+  border-radius:var(--r-md);overflow:hidden;
+  background:var(--card);color:var(--ink);
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow-sm);border:1px solid var(--line);
   transition:transform .3s ease,box-shadow .3s ease;
 }
 .dc:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.dc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s ease}
-.dc:hover img{transform:scale(1.06)}
-.dc::after{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(to top, rgba(6,36,49,.94) 8%, rgba(6,36,49,.32) 56%, rgba(6,36,49,.08) 100%);
-}
+.dc-media{aspect-ratio:4/3;overflow:hidden;background:var(--deep)}
+.dc-media img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease;display:block}
+.dc:hover .dc-media img{transform:scale(1.06)}
+.dc-in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.dc-en{font:700 .72rem var(--font-en);letter-spacing:.06em;text-transform:uppercase;color:var(--lagoon)}
 .dc-tag{
-  position:absolute;top:12px;left:12px;
-  background:rgba(255,253,248,.94);color:var(--deep);
-  font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:var(--lagoon-soft);color:var(--deep);
+  font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;
 }
-.dc-in{padding:18px;width:100%}
-.dc-en{font:700 .76rem var(--font-en);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.dc h3{font-size:1.25rem;font-weight:700;margin:2px 0 4px}
-.dc p{font-size:.88rem;color:#d6e7ee;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;overflow:clip}
+.dc h3{font-size:1.18rem;font-weight:700;color:var(--deep);line-height:1.25}
+.dc p{font-size:.86rem;color:var(--muted);margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;overflow:clip}
 .dc-btn{
-  display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;
-  border-radius:999px;border:1px solid rgba(255,253,248,.42);background:rgba(255,253,248,.14);
-  color:#fff;font-weight:600;font-size:.84rem;cursor:pointer;backdrop-filter:blur(6px);transition:.2s;
+  margin-top:auto;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:38px;padding:7px 14px;border-radius:999px;
+  border:1.5px solid rgba(6,40,56,.2);background:var(--sand);
+  color:var(--deep);font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap;transition:.2s;
 }
 .dc-btn:hover{background:var(--gold);border-color:var(--gold);color:#201400}
 
@@ -372,21 +367,20 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
   display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease;
 }
 .pc:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.pc-media{position:relative;aspect-ratio:4/3;background:var(--deep);overflow:hidden}
-.pc-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.pc-media{aspect-ratio:4/3;background:var(--deep);overflow:hidden}
+.pc-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease;display:block}
 .pc:hover .pc-media img{transform:scale(1.04)}
+.pc-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pc-badge{
-  position:absolute;top:12px;left:12px;z-index:2;
-  padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;
-  background:var(--deep);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.22);
+  padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:700;
+  background:var(--deep);color:#fff;
 }
 .pc-badge.hot{background:var(--coral);color:#fff}
 .pc-badge.season{background:var(--gold);color:#201400}
 .pc-zoom{
-  position:absolute;right:12px;bottom:12px;z-index:2;
-  min-height:34px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
-  background:rgba(6,40,56,.82);color:#fff;font-size:.78rem;font-weight:600;
-  display:inline-flex;align-items:center;gap:5px;cursor:pointer;backdrop-filter:blur(6px);
+  min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid rgba(6,40,56,.2);
+  background:var(--sand);color:var(--deep);font-size:.78rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:.2s;
 }
 .pc-zoom:hover{background:var(--gold);color:#201400;border-color:var(--gold)}
 .pc-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -429,12 +423,12 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
   display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease;
 }
 .wc:hover{transform:translateY(-3px);border-color:rgba(244,180,26,.55)}
-.wc-img{aspect-ratio:16/9;overflow:hidden;position:relative}
-.wc-img img{width:100%;height:100%;object-fit:cover}
+.wc-img{aspect-ratio:16/9;overflow:hidden}
+.wc-img img{width:100%;height:100%;object-fit:cover;display:block}
 .wc-tag{
-  position:absolute;top:10px;left:10px;
-  font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;
-  background:rgba(6,40,56,.82);color:var(--gold);backdrop-filter:blur(6px);
+  display:inline-block;width:fit-content;
+  font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;
+  background:rgba(244,180,26,.2);color:var(--gold);
 }
 .wc-bd{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .wc h3{font-size:1.2rem;color:#fff}
@@ -462,21 +456,23 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
 .why .sv{background:var(--card)}
 .why .sv-ico{background:linear-gradient(135deg,var(--gold-soft),#fde7de);border-color:rgba(184,120,4,.22);color:var(--gold-deep)}
 
-/* Gallery — Editorial Bento Grid */
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:14px}
+/* Gallery — Clean Cards (Caption Below Image) */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .gal-item{
-  position:relative;border-radius:var(--r-md);overflow:hidden;
-  border:1px solid var(--line);background:var(--deep);
-  cursor:zoom-in;padding:0;display:block;width:100%;height:100%;
+  border-radius:var(--r-md);overflow:hidden;
+  border:1px solid var(--line);background:var(--card);color:var(--deep);
+  cursor:zoom-in;padding:0;display:flex;flex-direction:column;width:100%;
+  box-shadow:var(--shadow-sm);text-align:left;
 }
-.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-.gal-item:hover img{transform:scale(1.05)}
+.gal-media{overflow:hidden;aspect-ratio:4/3;width:100%;background:var(--deep);flex:1}
+.gal-item.big .gal-media{aspect-ratio:16/10}
+.gal-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease;display:block}
+.gal-item:hover .gal-media img{transform:scale(1.05)}
 .gal-cap{
-  position:absolute;inset:auto 0 0 0;padding:24px 14px 12px;
-  background:linear-gradient(to top, rgba(6,40,56,.88), transparent);
-  color:#fff;font-size:.86rem;font-weight:600;text-align:left;
+  padding:11px 14px;background:var(--card);color:var(--deep);
+  font-size:.86rem;font-weight:700;border-top:1px solid var(--line);width:100%;
 }
-.gal-item.big{grid-column:span 2;grid-row:span 2}
+.gal-item.big{grid-column:span 2}
 
 /* Reviews */
 .rv{background:var(--card);border-block:1px solid var(--line)}
@@ -660,7 +656,8 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
   .topbar-ribbon{display:none}
   .hero{padding-top:96px}
   .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:165px}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal-item.big{grid-column:span 2}
   .cgrid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
 }
@@ -680,13 +677,14 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
   .mobile-dock .md-book{background:var(--gold);color:#201400}
 
   .video-toggle{right:12px;bottom:48px;font-size:.74rem;padding:5px 10px}
-  .showcase-grid{grid-template-columns:1.15fr .85fr}
+  .showcase-grid{grid-template-columns:1fr}
   .planner{grid-template-columns:1fr;padding:16px}
   .planner .btn{grid-column:auto;width:100%}
   .dgrid{gap:12px}
-  .dc{aspect-ratio:3/4.1}
-  .dc-in{padding:12px}
+  .dc-in{padding:11px 12px 13px}
+  .dc h3{font-size:1.05rem}
   .dc p{display:none}
+  .dc-btn{font-size:.8rem;padding:6px 10px}
   .form-card,.bm-form{grid-template-columns:1fr}
   .form-card .full,#ok,.bm-form .full,.bm-ok{grid-column:auto}
   .hero-metrics{gap:10px;padding:12px}
@@ -846,7 +844,9 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
 
         <div class="showcase-grid">
           <div class="showcase-card tall">
-            <img src="assets/saint-martin.jpg" alt="সেন্টমার্টিন প্রবাল দ্বীপ" width="420" height="504" fetchpriority="high">
+            <div class="showcase-media">
+              <img src="assets/saint-martin.jpg" alt="সেন্টমার্টিন প্রবাল দ্বীপ" width="420" height="378" fetchpriority="high">
+            </div>
             <div class="showcase-cap">
               <div>
                 <h3>সেন্টমার্টিন দ্বীপ</h3>
@@ -858,13 +858,17 @@ dialog::backdrop{opacity:0;transition-property:opacity,display,overlay;transitio
 
           <div class="showcase-stack">
             <div class="showcase-card mini">
-              <img src="assets/coxs-bazar.jpg" alt="কক্সবাজার সমুদ্রসৈকত" width="260" height="245">
+              <div class="showcase-media">
+                <img src="assets/coxs-bazar.jpg" alt="কক্সবাজার সমুদ্রসৈকত" width="260" height="162">
+              </div>
               <div class="showcase-cap">
                 <div><h3>কক্সবাজার</h3><p>১ রাত + ২ রাত কম্বো</p></div>
               </div>
             </div>
             <div class="showcase-card mini">
-              <img src="assets/sajek.jpg" alt="সাজেক ভ্যালি" width="260" height="245">
+              <div class="showcase-media">
+                <img src="assets/sajek.jpg" alt="সাজেক ভ্যালি" width="260" height="162">
+              </div>
               <div class="showcase-cap">
                 <div><h3>সাজেক ভ্যালি</h3><p>মেঘের রাজ্যে সূর্যোদয়</p></div>
               </div>
@@ -1488,10 +1492,14 @@ function renderDestinations(cat = "all") {
   const list = cat === "all" ? DEST : DEST.filter(d => d.cat === cat);
   $("#dg").innerHTML = list.map(d => `
     <article class="dc">
-      <img src="${d.img}" alt="${d.bn} (${d.n})" loading="lazy" width="400" height="500">
-      <span class="dc-tag">${d.tag}</span>
+      <div class="dc-media">
+        <img src="${d.img}" alt="${d.bn} (${d.n})" loading="lazy" width="400" height="300">
+      </div>
       <div class="dc-in">
-        <div class="dc-en">${d.n}</div>
+        <div class="dc-top">
+          <span class="dc-en">${d.n}</span>
+          <span class="dc-tag">${d.tag}</span>
+        </div>
         <h3>${d.bn}</h3>
         <p>${d.d}</p>
         <button type="button" class="dc-btn" data-d="${d.bn}">প্যাকেজ দেখুন <svg class="ico"><use href="#ico-arrow"/></svg></button>
@@ -1514,12 +1522,14 @@ $("#pg").innerHTML = PKG.map(p => `
   <article class="pc rv-in">
     <div class="pc-media">
       <img src="${p.img}" alt="${p.n}" loading="lazy" width="480" height="360">
-      <span class="pc-badge ${p.badgeClass}">${p.badge}</span>
-      ${p.flyer
-        ? `<button type="button" class="pc-zoom" data-zoom-src="${p.flyer}" data-zoom-cap="${p.n} — অফিসিয়াল ফ্লায়ার"><svg class="ico"><use href="#ico-zoom"/></svg> অফিসিয়াল ফ্লায়ার</button>`
-        : `<button type="button" class="pc-zoom" data-zoom-src="${p.img}" data-zoom-cap="${p.n}"><svg class="ico"><use href="#ico-zoom"/></svg> বড় করে দেখুন</button>`}
     </div>
     <div class="pc-body">
+      <div class="pc-top-row">
+        <span class="pc-badge ${p.badgeClass}">${p.badge}</span>
+        ${p.flyer
+          ? `<button type="button" class="pc-zoom" data-zoom-src="${p.flyer}" data-zoom-cap="${p.n} — অফিসিয়াল ফ্লায়ার"><svg class="ico"><use href="#ico-zoom"/></svg> অফিসিয়াল ফ্লায়ার</button>`
+          : `<button type="button" class="pc-zoom" data-zoom-src="${p.img}" data-zoom-cap="${p.n}"><svg class="ico"><use href="#ico-zoom"/></svg> বড় করে দেখুন</button>`}
+      </div>
       <h3>${p.n}</h3>
       <div class="pc-meta">
         <span><svg class="ico"><use href="#ico-cal"/></svg>${p.dep}</span>
@@ -1545,9 +1555,9 @@ $("#wg").innerHTML = WEEK.map(w => `
   <article class="wc rv-in">
     <div class="wc-img">
       <img src="${w.img}" alt="${w.n}" loading="lazy" width="480" height="270">
-      <span class="wc-tag">${w.tag}</span>
     </div>
     <div class="wc-bd">
+      <span class="wc-tag">${w.tag}</span>
       <h3>${w.n}</h3>
       <p>${w.d}</p>
       <div class="wc-foot">
@@ -1561,7 +1571,9 @@ $("#wg").innerHTML = WEEK.map(w => `
 /* Render Gallery */
 $("#gal").innerHTML = GALLERY.map(g => `
   <button type="button" class="gal-item ${g.big ? "big" : ""}" data-zoom-src="${g.src}" data-zoom-cap="${g.cap}" aria-label="${g.cap} — বড় করে দেখুন">
-    <img src="${g.src}" alt="${g.cap}" loading="lazy">
+    <div class="gal-media">
+      <img src="${g.src}" alt="${g.cap}" loading="lazy">
+    </div>
     <span class="gal-cap">${g.cap}</span>
   </button>
 `).join("");
