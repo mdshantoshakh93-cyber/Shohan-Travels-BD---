@@ -273,34 +273,28 @@ dialog.drawer::backdrop{background:rgba(4,20,29,.66);backdrop-filter:blur(4px);o
   border:2px solid rgba(255,253,248,.6);box-shadow:var(--shadow-lg);
   display:flex;flex-direction:column;
 }
-.spot-media{aspect-ratio:16/10;overflow:hidden;background:var(--deep)}
-.spot-media img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease,transform .55s ease}
+.spot-media{aspect-ratio:4/3;overflow:hidden;background:var(--deep)}
+.spot-media img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s ease,transform .65s ease}
 .spot-card:hover .spot-media img{transform:scale(1.04)}
-.spot-body{padding:16px 18px;display:grid;gap:10px}
-.spot-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.spot-caption{
+  padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card);border-top:1px solid var(--line);
+}
+.spot-title{font-size:1.12rem;font-weight:700;color:var(--deep);line-height:1.25}
+.spot-sub{font-size:.82rem;color:var(--muted)}
 .spot-badge{
-  font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;
-  background:var(--lagoon-soft);color:var(--deep);
+  font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:999px;
+  background:var(--lagoon-soft);color:var(--deep);white-space:nowrap;flex:none;
 }
-.spot-dur{font-size:.8rem;font-weight:600;color:var(--muted)}
-.spot-title{font-size:1.24rem;font-weight:700;color:var(--deep);line-height:1.25}
-.spot-desc{font-size:.88rem;color:var(--muted);line-height:1.5}
-.spot-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding-top:10px;border-top:1px dashed var(--line);
+.spot-dots{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 14px 13px;background:var(--linen);border-top:1px solid var(--line);
 }
-.spot-price strong{display:block;font:800 1.38rem var(--font-en);color:var(--deep);line-height:1.1}
-.spot-price small{font-size:.76rem;color:var(--muted)}
-.spot-tabs{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
-  padding:10px 14px 14px;background:var(--linen);border-top:1px solid var(--line);
+.spot-dot{
+  width:24px;height:7px;border-radius:999px;border:0;padding:0;
+  background:rgba(6,40,56,.2);cursor:pointer;transition:width .25s ease,background-color .25s ease;
 }
-.spot-tab{
-  padding:6px 4px;border-radius:10px;border:1px solid rgba(16,35,46,.14);
-  background:var(--card);color:var(--deep);font-size:.75rem;font-weight:700;
-  cursor:pointer;transition:.2s;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.spot-tab[aria-selected="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.spot-dot[aria-selected="true"]{width:38px;background:var(--deep)}
 
 /* Quick Trip Planner */
 .planner-wrap{position:relative;z-index:6;margin-top:-52px}
@@ -911,29 +905,16 @@ dialog.video-dialog::backdrop{background:rgba(4,18,26,.86);backdrop-filter:blur(
 
         <article class="spot-card" aria-live="polite">
           <div class="spot-media">
-            <img id="spot-img" src="assets/saint-martin.jpg" alt="সেন্টমার্টিন প্রবাল দ্বীপ" width="440" height="275" fetchpriority="high">
+            <img id="spot-img" src="assets/saint-martin.jpg" alt="সেন্টমার্টিন প্রবাল দ্বীপ" width="440" height="330" fetchpriority="high">
           </div>
-          <div class="spot-body">
-            <div class="spot-meta-row">
-              <span class="spot-badge" id="spot-badge">চলমান অফার</span>
-              <span class="spot-dur" id="spot-dur">সেন্টমার্টিন স্পেশাল</span>
+          <div class="spot-caption">
+            <div>
+              <h3 class="spot-title" id="spot-title">সেন্টমার্টিন দ্বীপ</h3>
+              <p class="spot-sub" id="spot-sub">স্বচ্ছ নীল সাগর ও প্রবাল দ্বীপ</p>
             </div>
-            <h3 class="spot-title" id="spot-title">কুমিল্লা থেকে সেন্টমার্টিন</h3>
-            <p class="spot-desc" id="spot-desc">স্লিপার বাস, জাহাজ টিকিট ও অভিজ্ঞ গাইডসহ নিরাপদ গ্রুপ ট্যুর।</p>
-            <div class="spot-foot">
-              <div class="spot-price">
-                <strong id="spot-price">৳৩,৯৯৯</strong>
-                <small id="spot-per">জনপ্রতি</small>
-              </div>
-              <button type="button" class="btn sm" id="spot-book" data-p="stm">বুক করুন <svg class="ico"><use href="#ico-arrow"/></svg></button>
-            </div>
+            <span class="spot-badge" id="spot-badge">Saint Martin</span>
           </div>
-          <div class="spot-tabs" role="tablist" aria-label="জনপ্রিয় ট্যুর প্রিভিউ">
-            <button type="button" class="spot-tab" role="tab" aria-selected="true" data-spot="0">সেন্টমার্টিন</button>
-            <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot="1">কক্সবাজার</button>
-            <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot="2">সাজেক</button>
-            <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot="3">বান্দরবান</button>
-          </div>
+          <div class="spot-dots" id="spot-dots" role="tablist" aria-label="ছবি পরিবর্তন করুন"></div>
         </article>
       </div>
     </div>
@@ -1540,10 +1521,14 @@ const REVIEWS = [
 ];
 
 const SPOTLIGHT = [
-  {id:"stm", badge:"চলমান অফার", dur:"সেন্টমার্টিন স্পেশাল", title:"কুমিল্লা থেকে সেন্টমার্টিন", desc:"স্লিপার বাস, জাহাজ টিকিট ও অভিজ্ঞ গাইডসহ নিরাপদ গ্রুপ ট্যুর।", price:"৳৩,৯৯৯", per:"জনপ্রতি", img:"assets/saint-martin.jpg"},
-  {id:"cxs", badge:"জনপ্রিয় কম্বো", dur:"১ রাত + ২ রাত", title:"কক্সবাজার ও সেন্টমার্টিন", desc:"স্লিপার বাস, সিপ টিকিট, ৮ বেলা খাবার ও রিসোর্টসহ সম্পূর্ণ প্যাকেজ।", price:"৳৬,৪৯৯", per:"সিঙ্গেল · কাপল ১৪,৫০০", img:"assets/coxs-bazar.jpg"},
-  {id:"sjk", badge:"মেঘের রাজ্য", dur:"২ রাত ৩ দিন", title:"সাজেক ভ্যালি ও খাগড়াছড়ি", desc:"কটেজে রাত্রিযাপন, চান্দের গাড়ি ও মেঘের পাহাড়ে সূর্যোদয়।", price:"৳৪,৫০০", per:"জনপ্রতি", img:"assets/sajek.jpg"},
-  {id:"syl", badge:"পাহাড় ও ঝর্ণা", dur:"উইকেন্ড ও গ্রুপ ট্যুর", title:"বান্দরবান ও সিলেট স্পেশাল", desc:"নীলগিরি, নাফাখুম, জাফলং ও চা-বাগানে প্রফেশনাল গাইডসহ ভ্রমণ।", price:"৳৩,৫০০+", per:"প্যাকেজ অনুযায়ী", img:"assets/bandarban.jpg"}
+  {title:"সেন্টমার্টিন দ্বীপ", sub:"স্বচ্ছ নীল সাগর ও প্রবাল দ্বীপ", badge:"Saint Martin", img:"assets/saint-martin.jpg"},
+  {title:"কক্সবাজার সমুদ্রসৈকত", sub:"বিশ্বের দীর্ঘতম সোনালি সৈকত", badge:"Cox's Bazar", img:"assets/coxs-bazar.jpg"},
+  {title:"সাজেক ভ্যালি", sub:"পাহাড়ের চূড়ায় মেঘের রাজ্য", badge:"Sajek Valley", img:"assets/sajek.jpg"},
+  {title:"বান্দরবান", sub:"নীলগিরি, পাহাড় ও ঝর্ণার শহর", badge:"Bandarban", img:"assets/bandarban.jpg"},
+  {title:"জাফলং, সিলেট", sub:"স্বচ্ছ জলের পাথুরে নদী", badge:"Jaflong", img:"assets/jaflong.jpg"},
+  {title:"শ্রীমঙ্গল", sub:"সবুজ চা-বাগানের রাজধানী", badge:"Sreemangal", img:"assets/sreemangal.jpg"},
+  {title:"রাঙ্গামাটি", sub:"কাপ্তাই লেক ও ঝুলন্ত ব্রিজ", badge:"Rangamati", img:"assets/rangamati.jpg"},
+  {title:"টাঙ্গুয়ার হাওর", sub:"বিশাল জলরাশি ও হাউসবোট", badge:"Tanguar Haor", img:"assets/haor.jpg"}
 ];
 
 /* স্পট ভিডিও তালিকা — মালিক এখান থেকেও যেকোনো YouTube লিংক বা MP4 যোগ করতে পারবেন */
@@ -1718,33 +1703,38 @@ $("#gal").innerHTML = GALLERY.map(g => `
   </button>
 `).join("");
 
-/* Auto-Rotating Hero Live Tour Spotlight */
+/* Auto-Rotating Hero Scenic Photo Showcase */
 let spotIdx = 0;
 let spotTimer = null;
-const spotTabs = $$(".spot-tab");
 const spotWrap = $("#hero-spotlight");
+const spotDotsBox = $("#spot-dots");
+spotDotsBox.innerHTML = SPOTLIGHT.map((s, i) =>
+  `<button type="button" class="spot-dot" role="tab" aria-selected="${i === 0}" aria-label="${s.title}" data-spot="${i}"></button>`
+).join("");
+const spotDots = $$(".spot-dot");
 
 function showSpot(i) {
   spotIdx = (i + SPOTLIGHT.length) % SPOTLIGHT.length;
   const s = SPOTLIGHT[spotIdx];
-  $("#spot-img").src = s.img;
-  $("#spot-img").alt = s.title;
-  $("#spot-badge").textContent = s.badge;
-  $("#spot-dur").textContent = s.dur;
+  const img = $("#spot-img");
+  img.style.opacity = "0.25";
+  setTimeout(() => {
+    img.src = s.img;
+    img.alt = s.title;
+    img.style.opacity = "1";
+  }, 150);
   $("#spot-title").textContent = s.title;
-  $("#spot-desc").textContent = s.desc;
-  $("#spot-price").textContent = s.price;
-  $("#spot-per").textContent = s.per;
-  $("#spot-book").dataset.p = s.id;
-  spotTabs.forEach((t, idx) => t.setAttribute("aria-selected", String(idx === spotIdx)));
+  $("#spot-sub").textContent = s.sub;
+  $("#spot-badge").textContent = s.badge;
+  spotDots.forEach((d, idx) => d.setAttribute("aria-selected", String(idx === spotIdx)));
 }
 function startSpotCycle() {
   if (reduceMotion) return;
   clearInterval(spotTimer);
-  spotTimer = setInterval(() => showSpot(spotIdx + 1), 4500);
+  spotTimer = setInterval(() => showSpot(spotIdx + 1), 3500);
 }
-spotTabs.forEach(t => t.addEventListener("click", () => {
-  showSpot(Number(t.dataset.spot));
+spotDots.forEach(d => d.addEventListener("click", () => {
+  showSpot(Number(d.dataset.spot));
   startSpotCycle();
 }));
 spotWrap.addEventListener("mouseenter", () => clearInterval(spotTimer));
